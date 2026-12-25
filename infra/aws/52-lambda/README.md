@@ -1,6 +1,6 @@
 # 52-lambda
 
-Függvényhéjak a `local.functions` mapben (`backend`, `cleanup`, `authorizer`). OCI image + SnapStart, alias `live`. Minden Lambda itt van.
+Függvényhéjak a `local.functions` mapben (`backend`, `cleanup`, `authorizer`). OCI image, alias `live`. SnapStart ki (`apply_on = None`). Minden Lambda itt van.
 
 Image: `{ecr_url}:{image_tag}` — pinelt semver, **nem** `latest`. A CI platform `linux/arm64`. A CI a `latest`-et is rárakja az utolsó image-re; a Lambda azt nem használja. A futó architektúra függvényenként: `functions.*.architecture` (`arm64` vagy `x86_64`). Most mindhárom `arm64`, tag `1.1.0`.
 
@@ -35,7 +35,7 @@ tofu init
 tofu apply
 ```
 
-A `create` SnapStart snapshot miatt eltarthat.
+A `publish` új numbered verziót készít. A `live` alias erre áll.
 
 ## Név
 

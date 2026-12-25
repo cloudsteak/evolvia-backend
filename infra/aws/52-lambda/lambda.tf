@@ -17,10 +17,6 @@ resource "aws_lambda_function" "this" {
   timeout       = each.value.timeout
   publish       = true
 
-  snap_start {
-    apply_on = "PublishedVersions"
-  }
-
   environment {
     variables = merge(
       {
