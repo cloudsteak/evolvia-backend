@@ -53,9 +53,11 @@ runs:
         cleanup=false
         authorizer=false
         image_workflow=false
-        echo "$files" | grep -q '^backend/' && backend=true || true
-        echo "$files" | grep -q '^cleanup-trigger/' && cleanup=true || true
-        echo "$files" | grep -q '^authorizer/' && authorizer=true || true
+        # README/docs under a package do not change the Lambda image.
+        image_files=$(echo "$files" | grep -vE '\.md$' || true)
+        echo "$image_files" | grep -q '^backend/' && backend=true || true
+        echo "$image_files" | grep -q '^cleanup-trigger/' && cleanup=true || true
+        echo "$image_files" | grep -q '^authorizer/' && authorizer=true || true
         echo "$files" | grep -q '^\.github/workflows/ecr-image.yml$' && image_workflow=true || true
 
         layers=()
