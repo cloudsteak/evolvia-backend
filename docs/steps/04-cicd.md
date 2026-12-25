@@ -4,11 +4,11 @@ PR: csak a változott mappa. Merge (`main`): image push, aztán a változott tof
 
 | Változás | PR | Merge |
 |----------|----|-------|
-| `backend/` | ruff, version bump (`pyproject.toml`), docker build, pytest ha van | ECR `{verzió}` + `latest` |
-| `cleanup-trigger/` | ugyanaz | ECR `{verzió}` + `latest` |
-| `authorizer/` | ruff, version bump (`pyproject.toml`), docker build | ECR `{verzió}` + `latest` |
+| `backend/` (kód, nem csak `*.md`) | ruff, version bump (`pyproject.toml`), docker build, pytest ha van | ECR `{verzió}` + `latest` |
+| `cleanup-trigger/` (kód, nem csak `*.md`) | ugyanaz | ECR `{verzió}` + `latest` |
+| `authorizer/` (kód, nem csak `*.md`) | ruff, version bump (`pyproject.toml`), docker build | ECR `{verzió}` + `latest` |
 | `infra/aws/<layer>/` | `tofu fmt` + `validate` + `plan` a **változott** layereken, sorrend a sorszám | `tofu apply` ugyanazokon |
-| más (`docs/`, …) | semmi | semmi |
+| más (`docs/`, package `README.md`, …) | semmi | semmi |
 
 `infra/00-remote-state` nem tofu layer, nem CI. A layerek listája a `infra/aws/NN-*` mappákból jön, nincs hardcode.
 
