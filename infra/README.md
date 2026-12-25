@@ -8,8 +8,21 @@ OpenTofu az izolált platform accountban. Alkalmazáskód: `backend/`, `cleanup-
 
 A provider és az S3 backend a helyi SSO profilt olvassa (platform account, `eu-north-1`). A profil beállítása a gépen marad: név, account ID és start URL nem kerül ide.
 
+Profilok listázása:
+
+```bash
+aws configure list-profiles
+```
+
+SSO login:
+
 ```bash
 aws sso login --profile <profil>
+```
+
+Identity ellenőrzés:
+
+```bash
 aws sts get-caller-identity --profile <profil>
 ```
 
